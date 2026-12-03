@@ -79,9 +79,10 @@ KWin.TabBoxSwitcher {
             // current window (index 0), facing the viewer in the middle: it is
             // the one on top on screen, so it shrinks in front while the others
             // come out from behind to the sides; Tab then moves on, and letting
-            // go of Alt without it stays on the same window. KWin had already
-            // moved the selection to the next one (and may do it a moment after
-            // this window exists): put it back until the animation starts.
+            // go of Alt without it stays on the same window. KWin has already
+            // moved the selection to the next one: it is put back only when the
+            // animation starts (nothing is visible before), so letting go of Alt
+            // in the first frames still switches like a quick Alt+Tab.
             //
             // The live thumbnails need a frame or two before they have a picture:
             // until then everything stays invisible (the window is transparent,
@@ -91,6 +92,10 @@ KWin.TabBoxSwitcher {
             readonly property bool ready: frames >= 3
             function start() {
                 if (!animate && frames >= 4) {
+                    // Only the first Tab: if more came in the meantime, keep them.
+                    if (tabBox.currentIndex === 1) {
+                        tabBox.currentIndex = 0;
+                    }
                     animate = true;
                     opened = true;
                 }
@@ -98,14 +103,6 @@ KWin.TabBoxSwitcher {
             onFrameSwapped: {
                 frames += 1;
                 start();
-            }
-            Connections {
-                target: tabBox
-                function onCurrentIndexChanged() {
-                    if (!stage.animate && tabBox.currentIndex !== 0) {
-                        tabBox.currentIndex = 0;
-                    }
-                }
             }
             Timer {
                 interval: 150
@@ -121,7 +118,6 @@ KWin.TabBoxSwitcher {
             // instead of vanishing at once.
             property var panels: []
             Component.onCompleted: {
-                tabBox.currentIndex = 0;
                 const list = [];
                 for (const w of KWin.Workspace.stackingOrder) {
                     if (w.dock && !w.minimized && w.output && output && w.output.name === output.name) {
