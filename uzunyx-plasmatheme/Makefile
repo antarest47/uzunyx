@@ -1,5 +1,5 @@
 NAME    := uzunyx-plasmatheme
-VERSION := 0.8.1
+VERSION := 0.9.0
 PREFIX  ?= /usr
 DESTDIR ?=
 

@@ -41,12 +41,22 @@ que el punto no se deforme. En paneles de otra altura el punto se estira un
 poco. El gestor de tareas busca primero `<estado>-hover` al pasar el ratón
 (`taskPrefixHovered` en `TaskTools.js`), por eso hay elementos combinados.
 
-`gen-panel-svg.py` parte de cada `panel-background.svg` de Breeze y añade a
-las ocho piezas del marco una banda rellena de 1 px (un cuarto de anillo en
-las esquinas). Tiene que quedar dentro de cada pieza: Plasma mide la pieza
-por su caja, y un trazo que sobresale (los extremos de una línea) estira la
-esquina y deja costuras. La variante `opaque/` ya tiene esa línea, en el
-color de marco: se recolorea.
+`gen-panel-svg.py` parte de cada `panel-background.svg` (y `background.svg`
+de los diálogos) de Breeze y vuelve a dibujar el marco con esquinas de 14 px,
+el radio de las ventanas (desde 0.9.0, pedido por el usuario el 2026-12-06;
+las de Breeze son de 6 px): las ocho piezas del marco, con el relleno de
+Breeze de cada variante y una banda rellena de 1 px en el borde exterior (un
+cuarto de anillo en las esquinas), su máscara (`mask-*`, el desenfoque
+detrás del panel) y la sombra (`shadow-*`, que tiene que rodear las esquinas
+más grandes; el mismo degradado de Breeze, 10 px). El resto (centro, pistas
+de márgenes, piezas `thick-*`) es de Breeze. Las piezas nuevas van sin
+transformar a una zona vacía del dibujo: Plasma dibuja cada pieza por su id.
+Tienen que quedar dentro de su caja: Plasma mide la pieza por su caja, y un
+trazo que sobresale (los extremos de una línea) estira la esquina y deja
+costuras. Los degradados con `userSpaceOnUse` usan las coordenadas del grupo
+de la pieza, no las del dibujo (con las del dibujo, la sombra salía como una
+franja recta al costado del panel). Comprobado en un Plasma anidado: panel,
+notificaciones y su sombra.
 
 Los `.svgz` están en el repositorio; para regenerarlos:
 
