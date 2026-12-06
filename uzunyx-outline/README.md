@@ -1,9 +1,24 @@
 # uzunyx-outline
 
 Efecto de KWin en C++ que dibuja un borde de 1 px (blanco al 25 %, 12 % sin
-foco) con esquinas de 8 px alrededor de las ventanas que dibujan su propio
+foco) con esquinas de 14 px alrededor de las ventanas que dibujan su propio
 marco (Firefox, Electron, GTK/libadwaita), igual que el contorno de la
 decoración uzunyx. Las ventanas con decoración del servidor no se tocan.
+
+Desde 0.5.0 (pedido por el usuario el 2026-12-06) el radio es 14 px, el de la
+decoración y el panel, y el efecto **recorta** esas ventanas a 14 px con
+`Window::setBorderRadius` (antes solo las que no tenían decoración,
+`noBorder`): sus propias esquinas, de unos 8 px, quedan escondidas dentro de
+la curva. El recorte también se come la sombra que esas apps dibujan
+alrededor (está en la misma superficie), así que el efecto les pone una
+propia, igual a la de la decoración (`RectangularShadow`: 28 px, 6 px más
+abajo, 50 % con foco y 30 % sin foco): ocho `ImageItem` detrás de la ventana
+(esquinas fijas y bordes de 1 px que se estiran), con la imagen calculada
+una vez (desenfoque gaussiano, σ = 8,8, sin nada debajo de la ventana). Se
+oculta si la ventana ocupa el área de maximizar; las ventanas sin decoración
+del mosaico (`noBorder`) van sin sombra, como antes. Comprobado en un KWin y
+un Plasma anidados con GTK4, gedit (GTK3), la Calculadora (libadwaita) y
+Firefox.
 
 Sin borde: ventanas con decoración del servidor, a pantalla completa o que
 ocupan una pantalla entera sin estarlo (juegos, reproductores), menús y

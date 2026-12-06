@@ -20,6 +20,7 @@ namespace KWin
 
 class EffectWindow;
 class OutlinedBorderItem;
+class ImageItem;
 
 /*
  * Thin outline around windows that draw their own frame (Firefox, Electron,
@@ -53,6 +54,14 @@ private:
     void updateGeometry(EffectWindow *window);
     void updateRadius(EffectWindow *window, bool wanted);
     bool wantsOutline(EffectWindow *window) const;
+    void updateShadow(EffectWindow *window, bool wanted);
+    void placeShadow(EffectWindow *window);
+
+    // Our own shadow (8 pieces) for the clipped windows that drew theirs.
+    struct ShadowPieces {
+        std::unique_ptr<ImageItem> pieces[8];
+    };
+    std::unordered_map<EffectWindow *, ShadowPieces> m_shadows;
 
     std::unordered_map<EffectWindow *, std::unique_ptr<OutlinedBorderItem>> m_outlines;
     std::unordered_set<EffectWindow *> m_rounded;
