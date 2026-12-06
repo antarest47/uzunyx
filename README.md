@@ -35,9 +35,9 @@ entrega sin garantías. Si encuentras un error, abre un Issue.
 ## Qué trae
 
 **Ventanas**
-- Esquinas de 8 px siempre, también maximizadas, y un margen de 8 px a los bordes de
+- Esquinas de 14 px siempre, también maximizadas, y un margen de 8 px a los bordes de
   la pantalla. Las apps que dibujan su propio marco (Firefox, Electron, libadwaita)
-  reciben el mismo borde y el mismo redondeo.
+  reciben el mismo borde, el mismo redondeo y la misma sombra.
 - Botones de ventana de bola brillante iguales en KDE, GTK, Firefox y Electron.
 - Animaciones al abrir y cerrar, minimizar con forma de genio como en macOS,
   pantalla completa en un escritorio propio y un Alt+Tab estilo Cover Switch.
