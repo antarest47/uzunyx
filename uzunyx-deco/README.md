@@ -1,9 +1,14 @@
 # uzunyx-deco
 
 Decoración de ventanas QML para KWin (motor Aurorae, Plasma 6.7) que mantiene
-las esquinas redondeadas (8 px, como el panel) también en ventanas
+las esquinas redondeadas (14 px, como el panel) también en ventanas
 **maximizadas de verdad**: el área de la aplicación es un rectángulo dentro de
-un borde de 4 px y las esquinas se redondean en la propia decoración.
+un borde de 5 px y las esquinas se redondean en la propia decoración.
+Hasta 0.18.3 eran 8 px y 4 px; desde 0.19.0 (pedido por el usuario el
+2026-12-06) 14 px, el mismo radio que `uzunyx-outline` ≥ 0.5.0 y el panel de
+`uzunyx-plasmatheme` ≥ 0.9.0. El borde tiene que medir al menos
+radio × (1 − 1/√2) = 4,1 px para que la esquina del contenido quede dentro
+de la curva.
 
 Ventanas normales con sombra (dibujada en el `padding`, que Aurorae convierte
 en sombra nativa de KWin); las maximizadas no tienen sombra.

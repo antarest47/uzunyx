@@ -13,10 +13,10 @@ Decoration {
     id: root
 
     // Same look as the Plasma panel corners.
-    readonly property int cornerRadius: 8
-    // Must be >= cornerRadius * (1 - 1/sqrt(2)) so the client area's
-    // corners stay inside the rounded outline.
-    readonly property int borderWidth: 4
+    readonly property int cornerRadius: 14
+    // Must be >= cornerRadius * (1 - 1/sqrt(2)) (4.1 px with 14) so the
+    // client area's corners stay inside the rounded outline.
+    readonly property int borderWidth: 5
     readonly property int titleHeight: 30
     readonly property int buttonSize: 24
     // Room around the frame for the shadow. Aurorae turns whatever is drawn
