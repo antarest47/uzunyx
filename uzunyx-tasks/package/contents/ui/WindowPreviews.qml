@@ -76,10 +76,10 @@ Rectangle {
 
     implicitWidth: content.implicitWidth
     implicitHeight: content.implicitHeight
-    radius: 8
+    // The outline and the 14 px corners come from the tooltip background of
+    // the uzunyx Plasma theme (>= 0.9.1); a border here made a second line
+    // inside it, with other corners.
     color: "transparent"
-    border.width: 1
-    border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.25)
 
     Column {
         id: content

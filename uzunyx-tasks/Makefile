@@ -1,5 +1,5 @@
 NAME    := uzunyx-tasks
-VERSION := 0.4.10
+VERSION := 0.4.11
 PREFIX  ?= /usr
 SYSCONFDIR ?= /etc
 DESTDIR ?=
