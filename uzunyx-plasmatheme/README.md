@@ -56,7 +56,11 @@ trazo que sobresale (los extremos de una línea) estira la esquina y deja
 costuras. Los degradados con `userSpaceOnUse` usan las coordenadas del grupo
 de la pieza, no las del dibujo (con las del dibujo, la sombra salía como una
 franja recta al costado del panel). Comprobado en un Plasma anidado: panel,
-notificaciones y su sombra.
+notificaciones y su sombra. Desde 0.9.1 también los tooltips
+(`widgets/tooltip.svgz`, las cuatro variantes; los usan las miniaturas de
+ventanas de `uzunyx-tasks`), que en Breeze tienen otro fondo de 6 px: el
+usuario vio el 2026-12-06 las miniaturas con el fondo de Breeze y un borde de
+otro radio por dentro.
 
 Los `.svgz` están en el repositorio; para regenerarlos:
 
