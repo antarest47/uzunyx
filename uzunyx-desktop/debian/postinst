@@ -36,4 +36,9 @@ if [ "$1" = configure ] && [ ! -e /usr/bin/calamares ] &&
         /etc/live
 fi
 
+# More inotify instances (sysctl.d/60-uzunyx-inotify.conf), without rebooting.
+if [ "$1" = configure ]; then
+    sysctl -q --system >/dev/null 2>&1 || true
+fi
+
 exit 0

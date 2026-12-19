@@ -12,6 +12,11 @@ Metapaquete que instala todo Uzunyx (para el instalador o la ISO).
   `zram/uzunyx.conf` en `/usr/lib/systemd/zram-generator.conf.d/`: swap comprimido en la
   RAM (la mitad, 8 GiB como máximo, zstd) con prioridad sobre el archivo de intercambio
   que propone el instalador. Se cambia en `/etc/systemd/zram-generator.conf`.
+  Desde 0.1.26, `sysctl/60-uzunyx-inotify.conf` en `/usr/lib/sysctl.d/`:
+  `fs.inotify.max_user_instances = 8192` (el kernel trae 128 y el «Aumentar el límite» de
+  KDE escribe 256 en `50-kde-inotify-survey-*.conf`; con unas veinte sesiones de Claude Code,
+  5 cada una, KDE avisaba de «Baja capacidad de instancias de inotify»). Va después del de
+  KDE para ganarle; el `postinst` lo aplica con `sysctl --system`.
 - **Recommends** (apt los instala por defecto, pero se pueden quitar sin
   llevarse el resto): los efectos y plugins de KWin en C++ (`uzunyx-outline`,
   `uzunyx-openclose`, `uzunyx-genie`, `uzunyx-altguard`, `uzunyx-maxgesture`), que van fijados a una versión de
