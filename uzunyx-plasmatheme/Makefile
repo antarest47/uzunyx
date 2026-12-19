@@ -1,5 +1,5 @@
 NAME    := uzunyx-plasmatheme
-VERSION := 0.9.1
+VERSION := 0.10.0
 PREFIX  ?= /usr
 DESTDIR ?=
 
@@ -10,9 +10,10 @@ PANEL_VARIANTS := widgets opaque/widgets translucent/widgets solid/widgets
 DIALOG_VARIANTS := dialogs opaque/dialogs translucent/dialogs solid/dialogs
 # Tooltips (also the window previews of uzunyx-tasks), with the same corners.
 TOOLTIP_VARIANTS := widgets opaque/widgets translucent/widgets solid/widgets
-FILES     := metadata.json plasmarc widgets/tasks.svgz $(foreach v,$(PANEL_VARIANTS),$(v)/panel-background.svgz) $(foreach v,$(DIALOG_VARIANTS),$(v)/background.svgz) $(foreach v,$(TOOLTIP_VARIANTS),$(v)/tooltip.svgz)
+FILES     := metadata.json plasmarc widgets/tasks.svgz $(foreach v,$(PANEL_VARIANTS),$(v)/panel-background.svgz) $(foreach v,$(DIALOG_VARIANTS),$(v)/background.svgz) $(foreach v,$(TOOLTIP_VARIANTS),$(v)/tooltip.svgz) widgets/button.svgz
 # Sources for regenerating the widgets (Breeze's own, from libplasma).
 BREEZE_TASKS ?= /usr/share/plasma/desktoptheme/default/widgets/tasks.svgz
+BREEZE_BUTTON ?= /usr/share/plasma/desktoptheme/default/widgets/button.svgz
 BREEZE_THEME ?= /usr/share/plasma/desktoptheme/default
 
 BUILD := build
@@ -29,6 +30,9 @@ svg:
 	gunzip -c $(BREEZE_TASKS) > $(BUILD)/breeze-tasks.svg
 	./gen-tasks-svg.py $(BUILD)/breeze-tasks.svg $(BUILD)/tasks.svg
 	gzip -9n -c $(BUILD)/tasks.svg > package/widgets/tasks.svgz
+	gunzip -c $(BREEZE_BUTTON) > $(BUILD)/breeze-button.svg
+	./gen-button-svg.py $(BUILD)/breeze-button.svg $(BUILD)/button.svg
+	gzip -9n -c $(BUILD)/button.svg > package/widgets/button.svgz
 	for v in $(PANEL_VARIANTS); do \
 		mkdir -p $(BUILD)/$$v package/$$v && \
 		gunzip -c $(BREEZE_THEME)/$$v/panel-background.svgz > $(BUILD)/$$v/breeze-panel-background.svg && \

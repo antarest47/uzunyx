@@ -62,6 +62,19 @@ ventanas de `uzunyx-tasks`), que en Breeze tienen otro fondo de 6 px: el
 usuario vio el 2026-12-06 las miniaturas con el fondo de Breeze y un borde de
 otro radio por dentro.
 
+Desde 0.10.0, `widgets/button.svgz` (`gen-button-svg.py`, a partir del de
+Breeze): los botones planos de Plasma (`ToolButton`: notificaciones, calendario,
+centro de control…) tienen el hover, el pulsado y el foco como un anillo de
+1 px en el acento, redondo (14 px de radio, el del tema) y 3 px hacia adentro
+del botón: círculo o píldora corta en los de icono, píldora en los de texto
+(maqueta «A» elegida por el usuario el 2026-12-19). Breeze lo dibuja cuadrado
+y pegado al borde, y la notificación sube sus botones hasta la esquina (le
+resta al encabezado el margen de arriba de la ventana, en el QML compilado de
+Plasma): con esquinas de 14 px se salía de la curva. El relleno a los lados de
+esos botones pasa de 4 a 7 px (`toolbutton-*-hint-left/right-margin`; si no, el
+anillo pisaba el texto en «Hoy» del calendario). Comprobado en un Plasma
+anidado con el puntero simulado.
+
 Los `.svgz` están en el repositorio; para regenerarlos:
 
     make svg
