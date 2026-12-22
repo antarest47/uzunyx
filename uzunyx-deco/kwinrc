@@ -11,6 +11,10 @@ squashEnabled=false
 # its place, with the windows of each screen (desktops only on the primary).
 overviewEnabled=false
 
+# Hide the pointer while typing (KWin's own effect, off by default); it shows
+# again when the mouse moves. Not after inactivity (KWin's default, never).
+hidecursorEnabled=true
+
 [Windows]
 # Desktops shared by every screen (KWin's default), but only the primary one
 # changes: uzunyxdesktops (uzunyx-tiling) puts the windows of the other screens on
@@ -33,3 +37,6 @@ DelayTime=200
 # 300 ms, like macOS's genie effect (KWin's default is 250 ms). It is still
 # scaled by the global animation speed.
 AnimationDuration=300
+
+[Effect-hidecursor]
+HideOnTyping=true
