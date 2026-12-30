@@ -1,0 +1,16 @@
+Package: uzunyx-kbdlight
+Version: @VERSION@
+Section: x11
+Priority: optional
+Architecture: @ARCH@
+Maintainer: emi <285864120+antarest47@users.noreply.github.com>
+Depends: kwin-wayland (>= @KWIN@), kwin-wayland (<< @KWIN@.~)
+Description: turns on the lights of keyboards wired to Scroll Lock
+ KWin plugin. The lights of many inexpensive backlit keyboards follow the
+ Scroll Lock LED, which never turns on in Wayland because the usual keymaps
+ give that key no state. This plugin turns the LED on when the session starts
+ or a keyboard is plugged in, and makes the Scroll Lock key toggle it. The
+ choice is remembered.
+ .
+ Built against one exact KWin version: KWin refuses to load it in any
+ other, so it must be rebuilt after every KWin update.

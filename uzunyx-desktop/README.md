@@ -19,7 +19,7 @@ Metapaquete que instala todo Uzunyx (para el instalador o la ISO).
   KDE para ganarle; el `postinst` lo aplica con `sysctl --system`.
 - **Recommends** (apt los instala por defecto, pero se pueden quitar sin
   llevarse el resto): los efectos y plugins de KWin en C++ (`uzunyx-outline`,
-  `uzunyx-openclose`, `uzunyx-genie`, `uzunyx-altguard`, `uzunyx-maxgesture`), que van fijados a una versión de
+  `uzunyx-openclose`, `uzunyx-genie`, `uzunyx-altguard`, `uzunyx-maxgesture`, `uzunyx-kbdlight`), que van fijados a una versión de
   KWin y hay que quitarlos o recompilarlos cuando KWin se actualiza; la
   pantalla de arranque (`uzunyx-plymouth`) y GRUB (`uzunyx-grub`), que
   cambian cómo arranca el PC.

@@ -96,7 +96,7 @@ sudo uzunyx-install
 ```
 
 Los efectos de KWin escritos en C++ (`uzunyx-outline`, `uzunyx-openclose`,
-`uzunyx-genie`, `uzunyx-altguard`, `uzunyx-maxgesture`) se compilan contra una versión exacta de KWin. Si
+`uzunyx-genie`, `uzunyx-altguard`, `uzunyx-maxgesture`, `uzunyx-kbdlight`) se compilan contra una versión exacta de KWin. Si
 el sistema tiene otra, apt los omite y el resto funciona.
 
 ## Compilar
@@ -143,6 +143,7 @@ ISO sin root con `mmdebstrap`. Ver [uzunyx-iso/README.md](uzunyx-iso/README.md).
 | [`uzunyx-genie`](uzunyx-genie) | Efecto de KWin: minimizar con forma de genio |
 | [`uzunyx-altguard`](uzunyx-altguard) | Plugin de KWin: que Alt no abra el menú de la app tras un atajo |
 | [`uzunyx-maxgesture`](uzunyx-maxgesture) | Plugin de KWin: Shift + clic o mantener apretado maximizar pone pantalla completa |
+| [`uzunyx-kbdlight`](uzunyx-kbdlight) | Plugin de KWin: enciende las luces de los teclados que usan Bloq Despl |
 | [`uzunyx-shortcuts`](uzunyx-shortcuts) | Atajos globales |
 | [`uzunyx-keys`](uzunyx-keys) | Ventana con todos los atajos |
 | [`uzunyx-timer`](uzunyx-timer) | Temporizadores |
