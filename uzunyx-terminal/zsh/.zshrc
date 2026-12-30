@@ -1,5 +1,15 @@
 # Uzunyx terminal: Oh My Zsh, Starship and zsh-autocomplete. ~/.zshrc runs last, so
 # anything here can be changed there.
+
+# With a locale that is missing or not UTF-8, zsh counts the bytes of the
+# prompt's symbols instead of their width: a gap after the prompt, with pieces
+# of older commands in it. Only the character type changes, not the language.
+zmodload zsh/langinfo
+if [[ $langinfo[CODESET] != UTF-8 ]]; then
+    [[ -n $LC_ALL ]] && unset LC_ALL
+    export LC_CTYPE=C.UTF-8
+fi
+
 export ZSH=/usr/share/uzunyx-terminal/oh-my-zsh
 ZSH_THEME=""
 ZSH_CACHE_DIR=${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-zsh

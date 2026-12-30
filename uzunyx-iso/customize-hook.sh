@@ -20,6 +20,12 @@ es_UY.UTF-8 UTF-8
 es_ES.UTF-8 UTF-8
 en_US.UTF-8 UTF-8
 LOCALES
+# The rest, commented: Calamares offers every locale of SUPPORTED but only
+# enables lines that are already in this file. Without them, any other choice
+# (es_AR, en_GB...) was left without its locale up to 0.2.3: English texts and
+# a broken prompt in the terminal.
+sed 's/^/# /' /usr/share/i18n/SUPPORTED >> /etc/locale.gen
+grep -q '^# es_AR.UTF-8 UTF-8$' /etc/locale.gen
 locale-gen
 
 # Offline repository on the ISO: Calamares installs the bootloader that fits

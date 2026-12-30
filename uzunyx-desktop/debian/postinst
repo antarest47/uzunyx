@@ -36,6 +36,27 @@ if [ "$1" = configure ] && [ ! -e /usr/bin/calamares ] &&
         /etc/live
 fi
 
+# Systems installed from the ISOs up to 0.2.3 may be set to a locale that was
+# never generated: Calamares offers all of them but could only enable the three
+# of the ISO (es_UY, es_ES, en_US). Then programs fall back to the C locale:
+# English texts, and zsh misplaces the cursor after the prompt's symbols.
+if [ "$1" = configure ] && [ -r /etc/default/locale ] && [ -r /usr/share/i18n/SUPPORTED ] &&
+    command -v locale-gen >/dev/null 2>&1; then
+    added=
+    for l in $(sed -n 's/^\(LANG\|LC_[A-Z]*\)="\{0,1\}\([A-Za-z0-9_.@-]*\)"\{0,1\}[[:space:]]*$/\2/p' /etc/default/locale | sort -u); do
+        # "locale" complains on stderr when the locale does not exist.
+        [ -n "$(LC_ALL=$l locale 2>&1 >/dev/null)" ] || continue
+        line=$(awk -v l="$l" '$1 == l && $2 == "UTF-8" { print; exit }' /usr/share/i18n/SUPPORTED)
+        [ -n "$line" ] || continue
+        grep -qxF "$line" /etc/locale.gen 2>/dev/null || printf '%s\n' "$line" >> /etc/locale.gen
+        added="$added $l"
+    done
+    if [ -n "$added" ]; then
+        echo "uzunyx-desktop: faltaba generar el idioma del sistema:$added" >&2
+        locale-gen >&2 || echo "uzunyx-desktop: locale-gen falló." >&2
+    fi
+fi
+
 # More inotify instances (sysctl.d/60-uzunyx-inotify.conf), without rebooting.
 if [ "$1" = configure ]; then
     sysctl -q --system >/dev/null 2>&1 || true

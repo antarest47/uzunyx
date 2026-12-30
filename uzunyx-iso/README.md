@@ -29,7 +29,8 @@ firmware, apps). Sin `grub-pc-bin` la ISO sale solo para UEFI, sin avisar.
 - `customize-hook.sh` corre dentro del sistema nuevo. Todo entra y sale con `sync-in`
   y `sync-out`: el root del espacio de nombres es un uid subordinado y no lee `~`.
 - `calamares/` es la marca, el huso por defecto (`locale.conf`: sin él el sistema
-  queda en inglés) y las fuentes finales (la copia de Debian nombra una versión vieja).
+  queda en inglés; y `/etc/locale.gen` lleva todos los idiomas comentados, porque Calamares
+  solo activa los que ya están ahí) y las fuentes finales (la copia de Debian nombra una versión vieja).
 - Bienvenida y presentación (maqueta aprobada por el usuario el 2026-11-08): Akane y Sora
   en la primera página (`productWelcome`) y, mientras instala, `calamares/show.qml`, siete
   diapositivas que pasan solas cada 8 s con un fundido (saludo, Akane, Sora, el panel con

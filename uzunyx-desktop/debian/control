@@ -28,6 +28,7 @@ Depends: uzunyx-lookandfeel (>= 0.24.0), uzunyx-archive-keyring,
  uzunyx-logout (>= 0.1.0),
  tsunyx-launcher (>= 1.11.0),
  xdg-user-dirs,
+ locales,
  systemd-zram-generator,
  flatpak,
  plasma-discover-backend-flatpak

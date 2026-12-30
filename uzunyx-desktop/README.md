@@ -17,6 +17,8 @@ Metapaquete que instala todo Uzunyx (para el instalador o la ISO).
   KDE escribe 256 en `50-kde-inotify-survey-*.conf`; con unas veinte sesiones de Claude Code,
   5 cada una, KDE avisaba de «Baja capacidad de instancias de inotify»). Va después del de
   KDE para ganarle; el `postinst` lo aplica con `sysctl --system`.
+  Desde 0.1.28, el `postinst` genera el idioma de `/etc/default/locale` si falta: hasta
+  la ISO 0.2.3, Calamares dejaba sin generar cualquiera que no fuera es_UY, es_ES o en_US.
 - **Recommends** (apt los instala por defecto, pero se pueden quitar sin
   llevarse el resto): los efectos y plugins de KWin en C++ (`uzunyx-outline`,
   `uzunyx-openclose`, `uzunyx-genie`, `uzunyx-altguard`, `uzunyx-maxgesture`, `uzunyx-kbdlight`), que van fijados a una versión de

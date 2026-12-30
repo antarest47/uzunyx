@@ -42,6 +42,11 @@ Ctrl+R y la flecha arriba abren Atuin, con la lista de comandos recientes; se
 filtra escribiendo, Enter ejecuta y Tab deja el comando para editarlo. Solo
 sincroniza si se inicia sesión en una cuenta.
 
+Desde 0.7.3, si el idioma del sistema no está generado o no es UTF-8, el `.zshrc` pone
+`LC_CTYPE=C.UTF-8`: sin eso zsh cuenta los bytes de los símbolos del prompt, deja un
+espacio antes de lo que se escribe y ahí quedan restos de comandos anteriores (visto en
+una instalación desde la ISO, 2026-12-30).
+
 Desde 0.7.2 (elegidas por el usuario el 2026-11-14) trae también herramientas de terminal
 comunes, como dependencias para que lleguen a la ISO (mmdebstrap no instala los
 `Recommends`): btop, htop, curl, wget, tree, ncdu, eza y micro. Se probaron y quedaron
